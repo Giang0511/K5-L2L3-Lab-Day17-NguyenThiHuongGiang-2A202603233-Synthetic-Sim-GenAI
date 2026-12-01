@@ -1,7 +1,12 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
-- Lỗi thường gặp ở ảnh AI:
-- So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+- **Model / công cụ:** Gemini. Phiên bản model cụ thể không được ghi lại.
+- **Prompt:** Các prompt gốc đã dùng (mỗi prompt là một nhóm; 5 ảnh trong thư mục mỗi nhóm):
+  - **G1 – Trẻ em bước ra từ sau xe buýt:** `dashcam photo, front windshield view, Vietnamese residential street in the afternoon, a large city bus parked at the curb on the right, a young child in a school uniform and backpack suddenly stepping out from behind the bus into the lane, motorbikes parked along the sidewalk, tangled overhead power lines, shophouses, natural daylight, wide-angle lens distortion, slight motion blur, realistic low-bitrate dashcam footage look`
+  - **G2 – Đêm mưa, người băng qua đường:** `dashcam photo, front windshield view, Hanoi street at night, heavy rain, raindrops on the windshield, a pedestrian in a translucent raincoat crossing the road in front of the car, wet asphalt with colorful reflections of neon signs and headlights, motorbikes with glowing taillights, wiper blur at the edge of the frame, high ISO grain, realistic dashcam night footage look, photorealistic, not an illustration`
+  - **G3 – Ngõ hẹp ban ngày:** `dashcam photo, front windshield view, narrow Vietnamese alley in daytime, cars parked tightly on both sides, motorbikes squeezed against the walls, people walking in the middle of the lane, a street vendor with a cart, laundry hanging above, tall narrow houses with balconies, harsh midday light with strong shadows, wide-angle lens distortion, slightly compressed low-bitrate dashcam quality, photorealistic, not an illustration`
+  - **G4 – Đường có sương mù:** `dashcam photo, front windshield view, Vietnamese highway in dense morning fog, low visibility, a bus and several cars ahead with glowing red taillights, a person standing at the roadside barely visible in the mist, soft diffused light, low contrast, faint sun glare haze, slightly damp windshield, realistic dashcam footage look, photorealistic, not an illustration`
+  - **G5 – Giờ cao điểm:** `dashcam photo, front windshield view, crowded Vietnamese city street at rush hour, dense traffic of buses, cars and swarms of motorbikes, pedestrians weaving between vehicles, street vendors on the sidewalk, late afternoon golden light, dust and exhaust haze, busy storefront signs, wide-angle lens distortion, realistic low-bitrate dashcam quality, photorealistic, not an illustration`
+- **Số ảnh sinh ra:** Không có nhật ký tổng số ảnh tạo ban đầu. **Số ảnh hiện có và giữ lại: 25** (5 ảnh mỗi nhóm G1–G5). Không có danh sách ảnh bị loại để đối chiếu.
+- **Lỗi/điểm hạn chế thường gặp:** Một số ảnh trong cùng nhóm khá giống nhau về bối cảnh và góc nhìn; chữ trên biển hiệu hoặc dòng ngày/giờ trên ảnh có thể méo, sai hoặc không nhất quán. Xe máy xuất hiện dày đặc nhưng không thuộc các lớp cần gán box trong bài. Một số người và xe bị che khuất hoặc nhỏ ở xa nên khó đặt box chính xác; cần bỏ qua vật thể dưới khoảng 20×20 px theo hướng dẫn.
+- **So với ảnh CARLA:** Ảnh Gemini có bối cảnh Việt Nam phong phú hơn, thể hiện rõ mưa, sương mù, phố đông và các chi tiết đời thường; các điều kiện như giọt mưa trên kính và phản chiếu đèn dễ thấy. Ảnh CARLA có nhãn mô phỏng sẵn và nhất quán hơn để đối chiếu box/mask, nhưng bối cảnh lặp lại và điều kiện mưa không nổi bật ở nhiều ảnh. Ảnh AI có thể trông chân thực nhưng vẫn có lỗi sinh hình và chữ, vì vậy cần kiểm tra nhãn thủ công.
